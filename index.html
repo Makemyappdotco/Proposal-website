@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hi Himanshi ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-a: #ffe8ee;
+      --bg-b: #f4e3ff;
+      --bg-c: #e5f4ff;
+      --ink: #241a2d;
+      --muted: #6a5f73;
+      --card: rgba(255, 255, 255, 0.72);
+      --line: rgba(255, 255, 255, 0.45);
+      --accent: #d93c73;
+      --accent-2: #f85d90;
+      --ok: #1f9d6d;
+      --danger: #6e6e6e;
+      --radius-xl: 28px;
+      --radius-lg: 18px;
+      --shadow-lg: 0 24px 56px rgba(36, 26, 45, 0.15);
+      --shadow-md: 0 12px 28px rgba(36, 26, 45, 0.14);
+      --speed: 460ms;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: var(--ink);
+      background: linear-gradient(-35deg, var(--bg-a), var(--bg-b), var(--bg-c), #ffe7f7);
+      background-size: 260% 260%;
+      animation: ambient 18s ease infinite;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+
+    @keyframes ambient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .main-wrapper {
+      width: min(900px, 100%);
+      border-radius: var(--radius-xl);
+      background: var(--card);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-lg);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 6px 0;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      letter-spacing: -0.02em;
+    }
+
+    .subtext { color: var(--muted); margin: 0; }
+
+    .hero-image {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+      background: linear-gradient(120deg, #f1f1f1, #e6e6e6);
+    }
+
+    .hero-image img,
+    .memory-photo img,
+    .meme-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .broken::after {
+      content: 'Photo placeholder';
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+      color: #6b6b6b;
+      background: linear-gradient(120deg, #f3f3f3, #ebebeb);
+    }
+
+    .strip-title {
+      margin: 8px 0 10px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .memory-strip {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(130px, 1fr);
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      margin-bottom: 20px;
+    }
+
+    .memory-photo {
+      aspect-ratio: 4 / 5;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 8px 22px rgba(36, 26, 45, 0.12);
+      background: #efefef;
+      flex-shrink: 0;
+    }
+
+    .story-box {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      background: rgba(255,255,255,0.62);
+      border: 1px solid rgba(255,255,255,0.6);
+      min-height: 220px;
+      position: relative;
+    }
+
+    .question,
+    .proposal,
+    .yes-message,
+    .meme-panel {
+      opacity: 0;
+      transform: translateY(10px);
+      max-height: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transition: opacity var(--speed) ease, transform var(--speed) ease, max-height var(--speed) ease;
+    }
+
+    .active {
+      opacity: 1;
+      transform: translateY(0);
+      max-height: 1000px;
+      pointer-events: auto;
+    }
+
+    .question p,
+    .proposal p {
+      margin: 8px 0 14px;
+      font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+      font-weight: 600;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .btn {
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 220ms ease, box-shadow 220ms ease, opacity var(--speed) ease;
+      font-family: inherit;
+    }
+
+    .btn:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+
+    .next-btn {
+      display: block;
+      margin: 0 auto;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(217, 60, 115, 0.3);
+    }
+
+    .next-btn:hover { transform: translateY(-2px); }
+
+    .progress {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d7cdda;
+      transition: transform 240ms ease, background 240ms ease;
+    }
+
+    .dot.on { background: var(--accent); transform: scale(1.2); }
+
+    .proposal-buttons {
+      position: relative;
+      min-height: 94px;
+      margin: 10px auto 2px;
+      width: min(360px, 100%);
+    }
+
+    .proposal-buttons .btn {
+      position: absolute;
+      min-width: 120px;
+    }
+
+    .yes-btn {
+      left: 50%;
+      transform: translateX(-130%);
+      background: linear-gradient(120deg, #24b47e, #26c281);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(36, 180, 126, 0.28);
+    }
+
+    .no-btn {
+      left: 50%;
+      transform: translateX(20%);
+      background: #f0f0f0;
+      color: #333;
+    }
+
+    .hide-choice {
+      opacity: 0;
+      transform: scale(0.9) !important;
+      pointer-events: none;
+    }
+
+    .yes-message {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid #f1d7e2;
+      padding: 14px 16px;
+      margin-top: 10px;
+    }
+
+    .yes-message pre {
+      margin: 0;
+      font-family: inherit;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      font-size: 0.97rem;
+    }
+
+    .meme-panel {
+      margin-top: 14px;
+      text-align: center;
+      background: rgba(255,255,255,0.8);
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid #f2dce7;
+    }
+
+    .meme-wrap {
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(36, 26, 45, 0.15);
+      background: #ededed;
+      position: relative;
+    }
+
+    .meme-cap {
+      margin: 10px 0 4px;
+      font-weight: 700;
+    }
+
+    .meme-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    #confetti {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 300ms ease;
+    }
+
+    #confetti.on { opacity: 1; }
+
+    @media (max-width: 640px) {
+      .main-wrapper { padding: 14px; }
+      .hero-image { aspect-ratio: 4 / 5; }
+      .story-box { min-height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="main-wrapper" id="valentineApp">
+    <canvas id="confetti"></canvas>
+
+    <header class="hero">
+      <h1>Hi Himanshi ❤️</h1>
+      <p class="subtext">Small thing. Big feelings.</p>
+    </header>
+
+    <section class="hero-image" id="heroImageWrap">
+      <!-- Replace with your uploaded photo -->
+      <img id="heroImage" src="images/photo-01-hero.jpg" alt="Dhruv and Himanshi together" loading="eager" />
+    </section>
+
+    <p class="strip-title">Us, in moments</p>
+    <section class="memory-strip" id="memoryStrip"></section>
+
+    <section class="story-box">
+      <div class="progress" id="progressDots" aria-hidden="true"></div>
+
+      <article id="questionStage" class="question active">
+        <p id="questionText"></p>
+        <button class="btn next-btn" id="nextBtn" aria-label="Go to next question">Next</button>
+      </article>
+
+      <article id="proposalStage" class="proposal">
+        <p id="proposalText">Will you be my Valentine? 💌</p>
+        <div class="proposal-buttons" id="proposalButtons">
+          <button class="btn yes-btn" id="yesBtn" aria-label="Say yes">YES</button>
+          <button class="btn no-btn" id="noBtn" aria-label="Say no">NO</button>
+        </div>
+      </article>
+
+      <article class="yes-message" id="yesMessage">
+        <pre>By clicking YES, you agree to:
+• Unlimited hugs 🤗
+• Unlimited kisses 😘
+• Unlimited love ❤️
+• Late-night talks 🌙
+• Stealing food from each other 🍕
+• Lifetime supply of bad jokes 😄
+Effective immediately 💍</pre>
+      </article>
+
+      <article class="meme-panel" id="memePanel">
+        <div class="meme-wrap" id="memeWrap">
+          <!-- Replace with your uploaded photo (last image or meme image) -->
+          <img id="memeImage" class="meme-photo" src="images/photo-10-meme.jpg" alt="Celebration meme" loading="lazy" />
+        </div>
+        <p class="meme-cap">ME RN: I JUST WON LIFE 😂❤️</p>
+        <p class="meme-sub">Ok now come here 😌</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const questionLines = [
+      'Quick question… do you remember our early days?',
+      'When it was just us, big dreams, late talks?',
+      'Do you know what I secretly love the most?',
+      'That I get to call you mine… and now my wife.',
+      'Even after all these years… you still feel like magic.',
+      'Five years of us. One year as husband and wife. Still my favorite person.',
+      'So I have one simple question…'
+    ];
+
+    const uploadedPhotos = [
+      // Replace with your uploaded photo
+      'images/photo-01-hero.jpg',
+      'images/photo-02-memory.jpg',
+      'images/photo-03-memory.jpg',
+      'images/photo-04-memory.jpg',
+      'images/photo-05-memory.jpg',
+      'images/photo-06-memory.jpg',
+      'images/photo-07-memory.jpg',
+      'images/photo-08-memory.jpg',
+      'images/photo-09-memory.jpg',
+      'images/photo-10-meme.jpg' // Replace with your uploaded photo (meme if available)
+    ];
+
+    const app = document.getElementById('valentineApp');
+    const heroImage = document.getElementById('heroImage');
+    const heroImageWrap = document.getElementById('heroImageWrap');
+    const memoryStrip = document.getElementById('memoryStrip');
+    const memeImage = document.getElementById('memeImage');
+    const memeWrap = document.getElementById('memeWrap');
+
+    const questionStage = document.getElementById('questionStage');
+    const proposalStage = document.getElementById('proposalStage');
+    const yesMessage = document.getElementById('yesMessage');
+    const memePanel = document.getElementById('memePanel');
+    const questionText = document.getElementById('questionText');
+    const nextBtn = document.getElementById('nextBtn');
+    const proposalText = document.getElementById('proposalText');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const buttonsArea = document.getElementById('proposalButtons');
+    const dotsWrap = document.getElementById('progressDots');
+
+    const totalSteps = questionLines.length;
+    let stepIndex = 0;
+    let noClicks = 0;
+    let confettiOn = false;
+
+    function applyPhotoLogic() {
+      const hero = uploadedPhotos[0];
+      const memeCandidate = uploadedPhotos.find((p) => /meme/i.test(p)) || uploadedPhotos[uploadedPhotos.length - 1] || uploadedPhotos[0];
+      const memories = uploadedPhotos.slice(1, Math.min(7, uploadedPhotos.length - 1));
+
+      if (hero) heroImage.src = hero;
+      if (memeCandidate) memeImage.src = memeCandidate;
+
+      memoryStrip.innerHTML = '';
+      memories.forEach((src, i) => {
+        const card = document.createElement('div');
+        card.className = 'memory-photo';
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `Memory ${i + 1}`;
+        img.loading = 'lazy';
+        img.addEventListener('error', () => card.classList.add('broken'));
+        card.appendChild(img);
+        memoryStrip.appendChild(card);
+      });
+    }
+
+    function onImgError(img, wrap) {
+      img.style.opacity = '0';
+      wrap.classList.add('broken');
+    }
+
+    [
+      [heroImage, heroImageWrap],
+      [memeImage, memeWrap]
+    ].forEach(([img, wrap]) => {
+      img.addEventListener('error', () => onImgError(img, wrap));
+    });
+
+    function setupProgress() {
+      dotsWrap.innerHTML = '';
+      for (let i = 0; i < totalSteps; i += 1) {
+        const dot = document.createElement('span');
+        dot.className = `dot ${i === 0 ? 'on' : ''}`;
+        dotsWrap.appendChild(dot);
+      }
+    }
+
+    function renderQuestion() {
+      questionText.textContent = questionLines[stepIndex];
+      const dots = [...dotsWrap.querySelectorAll('.dot')];
+      dots.forEach((dot, i) => dot.classList.toggle('on', i <= stepIndex));
+    }
+
+    nextBtn.addEventListener('click', () => {
+      stepIndex += 1;
+      if (stepIndex < totalSteps) {
+        renderQuestion();
+        return;
+      }
+
+      questionStage.classList.remove('active');
+      proposalStage.classList.add('active');
+    });
+
+    function randomMoveNo() {
+      const areaRect = buttonsArea.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const pad = 6;
+      const maxX = Math.max(pad, areaRect.width - btnRect.width - pad);
+      const maxY = Math.max(pad, areaRect.height - btnRect.height - pad);
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      noBtn.style.transition = 'left 320ms ease, top 320ms ease';
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+      noBtn.style.transform = 'none';
+    }
+
+    function rotateGradient() {
+      const currentA = getComputedStyle(document.documentElement).getPropertyValue('--bg-a').trim();
+      const currentB = getComputedStyle(document.documentElement).getPropertyValue('--bg-b').trim();
+      const currentC = getComputedStyle(document.documentElement).getPropertyValue('--bg-c').trim();
+      document.documentElement.style.setProperty('--bg-a', currentB);
+      document.documentElement.style.setProperty('--bg-b', currentC);
+      document.documentElement.style.setProperty('--bg-c', currentA);
+    }
+
+    noBtn.addEventListener('click', () => {
+      noClicks += 1;
+      randomMoveNo();
+      rotateGradient();
+      if (noClicks >= 2) proposalText.textContent = 'Will you be my Valentine? 😈';
+    });
+
+    yesBtn.addEventListener('click', () => {
+      yesMessage.classList.add('active');
+      runConfetti(5000);
+      setTimeout(() => {
+        yesBtn.classList.add('hide-choice');
+        noBtn.classList.add('hide-choice');
+      }, 1000);
+      setTimeout(() => memePanel.classList.add('active'), 1100);
+    });
+
+    function runConfetti(duration) {
+      if (confettiOn) return;
+      confettiOn = true;
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      canvas.classList.add('on');
+
+      const resize = () => {
+        const rect = app.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      };
+      resize();
+      window.addEventListener('resize', resize, { once: true });
+
+      const pieces = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 4 + Math.random() * 5,
+        h: 8 + Math.random() * 8,
+        vy: 1.7 + Math.random() * 2.6,
+        vx: -1 + Math.random() * 2,
+        r: Math.random() * 360,
+        vr: -5 + Math.random() * 10,
+        c: ['#f85d90', '#fbc02d', '#26c281', '#8b5cf6', '#22d3ee'][Math.floor(Math.random() * 5)]
+      }));
+
+      let raf;
+      const start = performance.now();
+      const draw = (t) => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.r += p.vr;
+          if (p.y > canvas.height + 30) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.r * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        if (t - start < duration) {
+          raf = requestAnimationFrame(draw);
+        } else {
+          cancelAnimationFrame(raf);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.classList.remove('on');
+          confettiOn = false;
+        }
+      };
+      raf = requestAnimationFrame(draw);
+    }
+
+    setupProgress();
+    renderQuestion();
+    applyPhotoLogic();
+  </script>
+</body>
+</html>
